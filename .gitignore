@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Data — raw is immutable, staging is generated; never commit
+ingestion/data/raw/
+ingestion/data/staging/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+logs/
+
+# GCP service account key — NEVER commit
+*.pem
+*-sa-key*.json
+service-account*.json
+
+# OS
+.DS_Store
+Thumbs.db

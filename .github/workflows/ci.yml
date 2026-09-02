@@ -1,0 +1,35 @@
+# CI — runs the test suite on every push / pull request.
+#
+# Why this exists (Phase 1, step 5):
+#   - Verifies the code in a CLEAN Ubuntu environment, not just "works on
+#     my machine". Catches missing dependencies, Windows-only paths, etc.
+#   - Every commit gets a green/red check — recruiters read this history.
+#   - Later phases extend this same file to run `dbt parse` + `dbt build`
+#     (Phase 7), so this is the gate for the whole warehouse.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Pull the repo into the runner.
+      - uses: actions/checkout@v4
+
+      # 2. Install Python 3.12 (same version as your local machine).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip  # cache pip downloads to speed up reruns
+
+      # 3. Install the project dependencies from requirements.txt.
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 4. Run the test suite. Fails the job if any test fails.
+      - name: Run tests
+        run: pytest tests/ -v

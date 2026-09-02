@@ -1,0 +1,13 @@
+"""Shared pytest setup.
+
+Makes the repo root importable so tests can do
+`from ingestion.parse_kba import parse_fz28` regardless of where
+pytest is invoked from.
+"""
+
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
